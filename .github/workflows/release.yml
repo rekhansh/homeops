@@ -126,7 +126,7 @@ jobs:
         if: matrix.platform == 'macos'
         run: ditto -c -k --sequesterRsrc --keepParent ui/build/macos/Build/Products/Release/homeops_ui.app ${{ matrix.artifact }}
       - name: Upload Desktop Asset to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{ matrix.artifact }}
 
@@ -154,7 +154,7 @@ jobs:
           cp ui/build/app/outputs/flutter-apk/app-release.apk homeops-ui-android.apk
           cp ui/build/app/outputs/bundle/release/app-release.aab homeops-ui-android.aab
       - name: Upload Android Assets to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             homeops-ui-android.apk
@@ -178,6 +178,6 @@ jobs:
         run: |
           ditto -c -k --sequesterRsrc --keepParent ui/build/ios/iphoneos/Runner.app homeops-ui-ios-unsigned.zip
       - name: Upload iOS Validation Asset to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: homeops-ui-ios-unsigned.zip
