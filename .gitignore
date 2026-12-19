@@ -8,6 +8,9 @@
 *.out
 coverage.out
 dist/
+!backend/internal/webui/dist/
+backend/internal/webui/dist/*
+!backend/internal/webui/dist/.gitkeep
 bin/
 
 # Local runtime state & secrets

@@ -29,7 +29,7 @@ jobs:
           import json, pathlib, sys, yaml
 
           allowed_arches = {"linux/amd64", "linux/arm64", "linux/armv7"}
-          allowed_categories = {"security", "media", "home_automation", "networking", "ai", "productivity", "monitoring"}
+          allowed_categories = {"security", "media", "home_automation", "networking", "ai", "productivity", "monitoring", "development", "automation", "storage"}
           errors = []
 
           def validate_manifest(data, path_label, expected_id):

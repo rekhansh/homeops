@@ -20,7 +20,6 @@ jobs:
           fetch-depth: 0
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.24.x"
           channel: stable
       - name: Build and embed Flutter Web UI into homeopsd
         run: |
@@ -104,7 +103,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.24.x"
           channel: stable
       - name: Install Linux GTK build deps
         if: runner.os == 'Linux'
@@ -140,7 +138,6 @@ jobs:
           java-version: "17"
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.24.x"
           channel: stable
       - name: Build Android APK & AAB
         working-directory: ui
@@ -166,7 +163,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.24.x"
           channel: stable
       - name: Build iOS (unsigned release validation)
         working-directory: ui

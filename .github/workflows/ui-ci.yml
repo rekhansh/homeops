@@ -21,7 +21,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.24.x"
           channel: stable
       - name: Initialize desktop platform runners if absent
         run: |
@@ -60,7 +59,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.24.x"
           channel: stable
       - name: Install Linux GTK build deps
         if: runner.os == 'Linux'
@@ -85,7 +83,6 @@ jobs:
           java-version: "17"
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.24.x"
           channel: stable
       - name: Build Android APK (debug smoke)
         run: |
@@ -103,7 +100,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.24.x"
           channel: stable
       - name: Build iOS (no-codesign smoke)
         run: |
