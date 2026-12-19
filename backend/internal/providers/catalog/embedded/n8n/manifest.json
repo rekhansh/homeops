@@ -1,0 +1,21 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "n8n",
+  "name": "n8n",
+  "version": "1.73.1",
+  "tagline": "Visual workflow automation connecting APIs, webhooks, and AI agents",
+  "category": "automation",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "defaultPort": 5678,
+  "defaultSubdomain": "n8n",
+  "supportsPathRouting": true,
+  "requirements": {
+    "minRamMb": 512
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "Web UI Port", "default": 5678 }
+    }
+  }
+}

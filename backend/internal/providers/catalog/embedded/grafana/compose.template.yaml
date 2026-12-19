@@ -1,0 +1,8 @@
+services:
+  grafana:
+    image: grafana/grafana:11.4.0
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3002}:3000"
+    volumes:
+      - ${APP_DATA_DIR}/data:/var/lib/grafana

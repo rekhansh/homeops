@@ -1,0 +1,22 @@
+{
+  "id": "compact-ops",
+  "name": "Compact Ops",
+  "mode": "dark",
+  "tokens": {
+    "bgCanvas": "#090B0F",
+    "bgSurface": "#11161F",
+    "bgElevated": "#18202C",
+    "textPrimary": "#E2E8F0",
+    "textMuted": "#7C8EA6",
+    "accentPrimary": "#34D399",
+    "statusHealthy": "#22C55E",
+    "statusWarning": "#F59E0B",
+    "statusError": "#EF4444",
+    "borderSubtle": "#202A38",
+    "radiusCard": 8,
+    "radiusControl": 6,
+    "density": "compact",
+    "uiFont": "Roboto Condensed",
+    "monoFont": "Roboto Mono"
+  }
+}

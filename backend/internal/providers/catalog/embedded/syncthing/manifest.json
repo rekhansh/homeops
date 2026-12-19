@@ -1,0 +1,21 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "syncthing",
+  "name": "Syncthing",
+  "version": "1.28.1",
+  "tagline": "Continuous peer-to-peer file synchronization across desktops and phones",
+  "category": "storage",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "defaultPort": 8384,
+  "defaultSubdomain": "sync",
+  "supportsPathRouting": true,
+  "requirements": {
+    "minRamMb": 256
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "Web GUI Port", "default": 8384 }
+    }
+  }
+}

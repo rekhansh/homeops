@@ -1,0 +1,8 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:1.73.1
+    restart: unless-stopped
+    ports:
+      - "${PORT:-5678}:5678"
+    volumes:
+      - ${APP_DATA_DIR}/data:/home/node/.n8n

@@ -1,0 +1,23 @@
+name: Feature / Provider Request
+description: Propose a new feature, provider integration, or UI enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Provider Integration (DNS / VPN / Runtime / Backup / Notifier / AI)
+        - Core Orchestration / API
+        - Flutter UI / Theme / Widgets
+        - Catalog / App Request
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Proposal Summary
+      description: What capability should be added and how would users configure it?
+    validations:
+      required: true

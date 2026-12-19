@@ -1,0 +1,22 @@
+{
+  "id": "daylight-clean",
+  "name": "Daylight Clean",
+  "mode": "light",
+  "tokens": {
+    "bgCanvas": "#F7F8FA",
+    "bgSurface": "#FFFFFF",
+    "bgElevated": "#F1F3F6",
+    "textPrimary": "#0F172A",
+    "textMuted": "#64748B",
+    "accentPrimary": "#0284C7",
+    "statusHealthy": "#16A34A",
+    "statusWarning": "#D97706",
+    "statusError": "#DC2626",
+    "borderSubtle": "#E2E5EB",
+    "radiusCard": 18,
+    "radiusControl": 12,
+    "density": "comfortable",
+    "uiFont": "Roboto",
+    "monoFont": "Roboto Mono"
+  }
+}

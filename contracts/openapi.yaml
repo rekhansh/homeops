@@ -1,0 +1,349 @@
+openapi: 3.1.0
+info:
+  title: homeopsd API
+  version: 0.2.0
+  description: >
+    Control-plane REST and WebSocket API for homeopsd. Drives decoupled
+    Flutter Desktop/Mobile clients, CLI, and embedded web onboarding.
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local node daemon
+
+paths:
+  /health:
+    get:
+      summary: Unauthenticated daemon liveness check
+      responses:
+        "200":
+          description: Daemon alive
+  /nodes/preflight:
+    get:
+      summary: Inspect OS, architecture, container socket, and remote access readiness
+      responses:
+        "200":
+          description: Preflight report
+  /nodes/init:
+    post:
+      summary: Initialize node name, workload data root, admin password, and secret vault
+      responses:
+        "200":
+          description: Node initialized
+  /nodes/status:
+    get:
+      summary: Current node identity, platform info, storage dirs, and routing defaults
+      responses:
+        "200":
+          description: Node status
+  /routing/defaults:
+    get:
+      summary: Get node-wide default exposure and provider preferences
+      responses:
+        "200":
+          description: Routing defaults
+    put:
+      summary: Update node-wide default exposure and provider preferences
+      responses:
+        "200":
+          description: Updated routing defaults
+  /host/metrics:
+    get:
+      summary: Host runtime metrics and app counts for dashboard widgets
+      responses:
+        "200":
+          description: Host metrics
+  /widgets:
+    get:
+      summary: List registered built-in and custom declarative dashboard widgets
+      responses:
+        "200":
+          description: Widget specifications
+  /widgets/{id}:
+    put:
+      summary: Create or update a declarative dashboard widget specification or layout override
+      responses:
+        "200":
+          description: Widget saved
+    delete:
+      summary: Delete a custom widget or reset a built-in widget override
+      responses:
+        "200":
+          description: Widget deleted
+  /widgets/data:
+    get:
+      summary: Evaluate and return normalized data payloads for registered dashboard widgets
+      responses:
+        "200":
+          description: Evaluated widget payloads
+  /auth/login:
+    post:
+      summary: Authenticate with admin password and receive bearer JWT
+      responses:
+        "200":
+          description: JWT issued
+  /auth/pairing-tokens:
+    post:
+      summary: Create short-lived pairing token for mobile/remote device onboarding
+      responses:
+        "200":
+          description: Pairing token created
+  /auth/pair:
+    post:
+      summary: Exchange pairing token for persistent device-scoped JWT
+      responses:
+        "200":
+          description: Device JWT issued
+  /auth/devices:
+    get:
+      summary: List paired mobile and remote controller devices
+      responses:
+        "200":
+          description: Paired devices
+  /auth/devices/{id}:
+    delete:
+      summary: Revoke a paired device token immediately
+      responses:
+        "200":
+          description: Device revoked
+  /providers:
+    get:
+      summary: List all registered providers and JSON Schema config descriptors
+      responses:
+        "200":
+          description: Provider descriptors
+  /providers/{category}/{id}:
+    put:
+      summary: Configure a provider (secrets stored encrypted, settings persisted)
+      responses:
+        "200":
+          description: Provider configured
+  /providers/{category}/{id}/verify:
+    post:
+      summary: Run HealthCheck on a provider
+      responses:
+        "200":
+          description: Health check result
+  /dns/zones:
+    get:
+      summary: List DNS zones from active DNSProvider
+      responses:
+        "200":
+          description: DNS zones
+  /network/peers:
+    get:
+      summary: List node identity and mesh peers from active RemoteAccessProvider
+      responses:
+        "200":
+          description: Node identity and peer list
+  /network/connect:
+    post:
+      summary: Connect active RemoteAccessProvider or return interactive authUrl
+      responses:
+        "200":
+          description: Connection result or authUrl
+  /network/disconnect:
+    post:
+      summary: Disconnect active RemoteAccessProvider without logging out
+      responses:
+        "200":
+          description: Remote access provider disconnected
+  /network/logout:
+    post:
+      summary: Log out of active RemoteAccessProvider when supported
+      responses:
+        "200":
+          description: Remote access provider logged out
+  /network/start:
+    post:
+      summary: Start the host service for a RemoteAccessProvider when supported
+      responses:
+        "200":
+          description: Host service started and responding
+  /network/firewall:
+    get:
+      summary: Check whether an OS inbound firewall rule exists by display name
+      responses:
+        "200":
+          description: Firewall rule presence status
+    post:
+      summary: Apply OS inbound firewall rule for Wi-Fi / LAN ports (triggers UAC elevation on Windows if needed)
+      responses:
+        "200":
+          description: Firewall rule applied
+    delete:
+      summary: Remove OS inbound firewall rule for Wi-Fi / LAN ports
+      responses:
+        "200":
+          description: Firewall rule removed
+  /certs/trust-root:
+    get:
+      summary: Download Local CA PEM root certificate
+      responses:
+        "200":
+          description: Root CA PEM file
+  /catalog/apps:
+    get:
+      summary: List built-in catalog apps with host architecture compatibility
+      responses:
+        "200":
+          description: Catalog app summaries
+  /catalog/import-compose:
+    post:
+      summary: Parse a raw docker-compose.yml into a deployable app draft
+      responses:
+        "200":
+          description: Parsed catalog app draft
+  /apps:
+    get:
+      summary: List deployed apps
+      responses:
+        "200":
+          description: Deployed app records
+    post:
+      summary: Deploy a catalog or custom Compose app
+      responses:
+        "201":
+          description: App deployed
+  /apps/{id}:
+    get:
+      summary: Get app record, live runtime status, and container stats
+      responses:
+        "200":
+          description: App detail
+    patch:
+      summary: Update app subdomain, accessMode, hostPort, or env vars and reconcile routes
+      responses:
+        "200":
+          description: App updated
+    delete:
+      summary: Stop and remove an app (with optional purgeData query flag)
+      responses:
+        "200":
+          description: App deleted
+  /apps/{id}/actions:
+    post:
+      summary: Execute start, stop, restart, update, or rollback on an app
+      responses:
+        "200":
+          description: Action completed
+  /backups/targets:
+    get:
+      summary: List configured backup targets
+      responses:
+        "200":
+          description: Backup targets
+    post:
+      summary: Create or update a backup target and initialize its repository
+      responses:
+        "200":
+          description: Backup target saved
+  /backups/targets/{id}:
+    delete:
+      summary: Delete a configured backup target
+      responses:
+        "200":
+          description: Backup target deleted
+  /backups/apps/{id}/snapshot:
+    post:
+      summary: Run pre-snapshot hooks and create an app backup snapshot
+      responses:
+        "200":
+          description: Snapshot created
+  /backups/apps/{id}/snapshots:
+    get:
+      summary: List recorded backup snapshots for an app
+      responses:
+        "200":
+          description: App snapshots
+  /backups/restore:
+    post:
+      summary: Restore an app snapshot to its original or target path
+      responses:
+        "200":
+          description: Snapshot restored
+  /alerts/test:
+    post:
+      summary: Send a test alert across enabled NotifierProviders
+      responses:
+        "200":
+          description: Test alert dispatched
+  /ai/chat:
+    post:
+      summary: Run read-only diagnostics inspection and query active AIProvider
+      responses:
+        "200":
+          description: Diagnostic response and confirmation-gated action proposals
+  /ai/execute:
+    post:
+      summary: Execute a user-confirmed proposed lifecycle action
+      responses:
+        "200":
+          description: Confirmed action executed
+  /catalog/sources:
+    get:
+      summary: List user-added external Git catalog sources
+      responses:
+        "200":
+          description: External catalog sources
+    post:
+      summary: Add and sync an external Git catalog URL
+      responses:
+        "200":
+          description: External catalog synced
+  /catalog/sources/{id}/sync:
+    post:
+      summary: Pull and re-index an external Git catalog
+      responses:
+        "200":
+          description: External catalog synced
+  /catalog/sources/{id}:
+    delete:
+      summary: Remove an external Git catalog source
+      responses:
+        "200":
+          description: External catalog removed
+  /plugins:
+    get:
+      summary: List registered Tier 3 out-of-process plugins and EventBus webhooks
+      responses:
+        "200":
+          description: Registered plugins
+    post:
+      summary: Register a Tier 3 out-of-process plugin or EventBus webhook
+      responses:
+        "200":
+          description: Plugin registered
+  /plugins/{id}/ping:
+    post:
+      summary: Health-check a Tier 3 plugin process or webhook endpoint
+      responses:
+        "200":
+          description: Plugin health status
+  /plugins/{id}:
+    delete:
+      summary: Remove a registered Tier 3 plugin or webhook
+      responses:
+        "200":
+          description: Plugin deleted
+  /system/logs:
+    get:
+      summary: List persisted system diagnostic and audit logs (filterable by kind, level, appId, limit)
+      responses:
+        "200":
+          description: List of SystemLogEntry records
+    delete:
+      summary: Clear persisted system and/or audit logs
+      responses:
+        "200":
+          description: Logs cleared
+  /events:
+    get:
+      summary: WebSocket stream of deployment progress and control-plane events
+      responses:
+        "101":
+          description: Switching Protocols (WebSocket)
+  /apps/{id}/logs/stream:
+    get:
+      summary: WebSocket stream of live container logs
+      responses:
+        "101":
+          description: Switching Protocols (WebSocket)

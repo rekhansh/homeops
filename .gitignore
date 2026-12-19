@@ -1,0 +1,40 @@
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.out
+dist/
+bin/
+
+# Local runtime state & secrets
+.env
+*.enc
+*.db
+*.db-shm
+*.db-wal
+homeops-data/
+
+# Flutter / Dart
+ui/.dart_tool/
+ui/.flutter-plugins
+ui/.flutter-plugins-dependencies
+ui/.packages
+ui/build/
+ui/coverage/
+ui/**/GeneratedPluginRegistrant.*
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Docs static build output
+site/
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/

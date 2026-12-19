@@ -1,0 +1,23 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "ollama-webui",
+  "name": "Ollama + Open WebUI",
+  "version": "0.5.4",
+  "tagline": "Local LLM runner paired with a private ChatGPT-style web interface",
+  "category": "ai",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "defaultPort": 3001,
+  "defaultSubdomain": "ai",
+  "supportsPathRouting": false,
+  "requirements": {
+    "minRamMb": 4096,
+    "gpu": "optional",
+    "gpuVendors": ["nvidia", "amd"]
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "WebUI Port", "default": 3001 }
+    }
+  }
+}

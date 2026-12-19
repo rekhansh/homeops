@@ -1,0 +1,8 @@
+services:
+  nextcloud:
+    image: nextcloud:30.0.4
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8088}:80"
+    volumes:
+      - ${APP_DATA_DIR}/html:/var/www/html

@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a bug in homeopsd, CLI, Flutter UI, or a provider
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Backend (homeopsd / CLI)
+        - Flutter UI (Desktop / Mobile)
+        - Docker Compose / Container Mode
+        - Provider (Runtime / Network / DNS / Ingress / Backup)
+        - Catalog App
+    validations:
+      required: true
+  - type: input
+    id: os_arch
+    attributes:
+      label: OS & Architecture
+      placeholder: "e.g. Ubuntu 24.04 amd64, Raspberry Pi OS arm64, macOS arm64, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs (sanitized — remove tokens/secrets)
+      render: shell

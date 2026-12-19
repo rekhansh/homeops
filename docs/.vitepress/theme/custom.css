@@ -1,0 +1,59 @@
+:root {
+  --vp-c-brand-1: #0284c7;
+  --vp-c-brand-2: #0ea5e9;
+  --vp-c-brand-3: #38bdf8;
+  --vp-c-brand-soft: rgba(14, 165, 233, 0.14);
+
+  --vp-nav-height: 64px;
+}
+
+.dark {
+  --vp-c-brand-1: #38bdf8;
+  --vp-c-brand-2: #0ea5e9;
+  --vp-c-brand-3: #22d3ee;
+  --vp-c-brand-soft: rgba(56, 189, 248, 0.14);
+
+  --vp-c-bg: #070b14;
+  --vp-c-bg-alt: #0b1120;
+  --vp-c-bg-elv: #0f172a;
+  --vp-c-bg-soft: #11192c;
+}
+
+/* Glassmorphic Header / Navbar */
+.VPNavBar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--vp-c-divider) !important;
+}
+
+.dark .VPNavBar:not(.home.top) {
+  background-color: rgba(7, 11, 20, 0.8) !important;
+}
+
+.VPNavBarTitle .logo {
+  height: 28px;
+  border-radius: 7px;
+}
+
+.VPNavBarTitle .title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.VPNavBarMenuLink {
+  font-weight: 600 !important;
+  font-size: 0.88rem !important;
+  padding: 0 12px !important;
+}
+
+/* Polished Sidebar Active State */
+.VPSidebarItem.is-active > .item > .link > .text {
+  font-weight: 700;
+}
+
+/* Cleaner Search Bar */
+.DocSearch-Button,
+.VPNavBarSearch .DocSearch-Button {
+  border-radius: 8px !important;
+  border: 1px solid var(--vp-c-divider) !important;
+}

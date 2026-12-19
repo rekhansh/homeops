@@ -1,0 +1,21 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "portainer",
+  "name": "Portainer CE",
+  "version": "2.21.5",
+  "tagline": "Visual container, volume, and network management UI for Docker and Podman",
+  "category": "monitoring",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "defaultPort": 9000,
+  "defaultSubdomain": "portainer",
+  "supportsPathRouting": true,
+  "requirements": {
+    "minRamMb": 256
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "Web UI Port", "default": 9000 }
+    }
+  }
+}

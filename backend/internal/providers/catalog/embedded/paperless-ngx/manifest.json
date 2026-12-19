@@ -1,0 +1,29 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "paperless-ngx",
+  "name": "Paperless-ngx",
+  "version": "2.13.5",
+  "tagline": "Document management system with OCR and full-text search",
+  "category": "productivity",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "defaultPort": 8000,
+  "defaultSubdomain": "docs",
+  "supportsPathRouting": true,
+  "requirements": {
+    "minRamMb": 1024,
+    "gpu": "none"
+  },
+  "backupHooks": [
+    {
+      "service": "webserver",
+      "command": ["document_exporter", "/usr/src/paperless/export", "-z"]
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "Host Port", "default": 8000 },
+      "PAPERLESS_SECRET_KEY": { "type": "string", "title": "Secret Key", "format": "secret", "autoGenerate": "hex32" }
+    }
+  }
+}

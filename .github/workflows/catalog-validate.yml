@@ -1,0 +1,83 @@
+name: Catalog Validate
+
+on:
+  pull_request:
+    paths:
+      - "catalog/**"
+      - "backend/internal/providers/catalog/embedded/**"
+      - ".github/workflows/catalog-validate.yml"
+  push:
+    branches: [main]
+    paths:
+      - "catalog/**"
+      - "backend/internal/providers/catalog/embedded/**"
+      - ".github/workflows/catalog-validate.yml"
+
+jobs:
+  validate-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Validate embedded & community catalog manifests and Compose templates
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys, yaml
+
+          allowed_arches = {"linux/amd64", "linux/arm64", "linux/armv7"}
+          allowed_categories = {"security", "media", "home_automation", "networking", "ai", "productivity", "monitoring"}
+          errors = []
+
+          def validate_manifest(data, path_label, expected_id):
+              for key in ("apiVersion", "id", "name", "version", "tagline", "category", "architectures"):
+                  if not data.get(key):
+                      errors.append(f"{path_label}: missing required field '{key}'")
+              if data.get("apiVersion") != "homeops/v1":
+                  errors.append(f"{path_label}: apiVersion must be 'homeops/v1'")
+              if data.get("id") != expected_id:
+                  errors.append(f"{path_label}: id '{data.get('id')}' must match directory '{expected_id}'")
+              if data.get("category") not in allowed_categories:
+                  errors.append(f"{path_label}: invalid category '{data.get('category')}'")
+              arches = data.get("architectures") or []
+              if not isinstance(arches, list) or not arches or any(a not in allowed_arches for a in arches):
+                  errors.append(f"{path_label}: invalid architectures {arches}")
+
+          def validate_compose(compose_path):
+              if not compose_path.exists():
+                  errors.append(f"{compose_path}: missing compose.template.yaml")
+                  return
+              doc = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
+              if not isinstance(doc, dict) or not isinstance(doc.get("services"), dict) or not doc["services"]:
+                  errors.append(f"{compose_path}: compose.template.yaml must define non-empty 'services'")
+
+          embedded_root = pathlib.Path("backend/internal/providers/catalog/embedded")
+          for app_dir in sorted(p for p in embedded_root.iterdir() if p.is_dir()):
+              manifest_path = app_dir / "manifest.json"
+              if not manifest_path.exists():
+                  errors.append(f"{app_dir}: missing manifest.json")
+              else:
+                  validate_manifest(json.loads(manifest_path.read_text(encoding="utf-8")), str(manifest_path), app_dir.name)
+              validate_compose(app_dir / "compose.template.yaml")
+
+          community_root = pathlib.Path("catalog/apps")
+          if community_root.exists():
+              for app_dir in sorted(p for p in community_root.iterdir() if p.is_dir()):
+                  yaml_manifest = app_dir / "manifest.yaml"
+                  json_manifest = app_dir / "manifest.json"
+                  if yaml_manifest.exists():
+                      validate_manifest(yaml.safe_load(yaml_manifest.read_text(encoding="utf-8")), str(yaml_manifest), app_dir.name)
+                  elif json_manifest.exists():
+                      validate_manifest(json.loads(json_manifest.read_text(encoding="utf-8")), str(json_manifest), app_dir.name)
+                  else:
+                      errors.append(f"{app_dir}: missing manifest.yaml or manifest.json")
+                  validate_compose(app_dir / "compose.template.yaml")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print("Catalog validation passed.")
+          PY

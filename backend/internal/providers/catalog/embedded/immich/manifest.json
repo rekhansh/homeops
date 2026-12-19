@@ -1,0 +1,30 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "immich",
+  "name": "Immich",
+  "version": "1.121.0",
+  "tagline": "High-performance self-hosted photo and video backup",
+  "category": "media",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "defaultPort": 2283,
+  "defaultSubdomain": "photos",
+  "supportsPathRouting": false,
+  "requirements": {
+    "minRamMb": 2048,
+    "gpu": "optional",
+    "gpuVendors": ["intel_quicksync", "nvidia"]
+  },
+  "backupHooks": [
+    {
+      "service": "database",
+      "command": ["sh", "-c", "pg_dumpall -U postgres > /var/lib/postgresql/data/backup.sql"]
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "Host Port", "default": 2283 },
+      "DB_PASSWORD": { "type": "string", "title": "Postgres Password", "format": "secret", "autoGenerate": "hex32" }
+    }
+  }
+}

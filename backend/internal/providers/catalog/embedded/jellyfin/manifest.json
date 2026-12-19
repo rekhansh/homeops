@@ -1,0 +1,23 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "jellyfin",
+  "name": "Jellyfin",
+  "version": "10.10.3",
+  "tagline": "Free software media system with hardware transcoding",
+  "category": "media",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "defaultPort": 8096,
+  "defaultSubdomain": "media",
+  "supportsPathRouting": true,
+  "requirements": {
+    "minRamMb": 512,
+    "gpu": "optional",
+    "gpuVendors": ["intel_quicksync", "nvidia", "amd"]
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "Host Port", "default": 8096 }
+    }
+  }
+}

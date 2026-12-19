@@ -1,0 +1,18 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "filebrowser",
+  "name": "File Browser",
+  "version": "2.31.2",
+  "tagline": "Web-based file manager for local directories and shares",
+  "category": "productivity",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "defaultPort": 8082,
+  "defaultSubdomain": "files",
+  "supportsPathRouting": true,
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "Host Port", "default": 8082 }
+    }
+  }
+}

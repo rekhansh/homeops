@@ -1,0 +1,23 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "cloudflared",
+  "name": "Cloudflare Tunnel",
+  "version": "2024.11.1",
+  "tagline": "Outbound-only tunnel for public HTTPS without a Public IP or port forwarding",
+  "category": "networking",
+  "architectures": ["linux/amd64", "linux/arm64", "linux/armv7"],
+  "defaultPort": 0,
+  "defaultSubdomain": "tunnel",
+  "supportsPathRouting": false,
+  "requirements": {
+    "minRamMb": 64,
+    "gpu": "none"
+  },
+  "configSchema": {
+    "type": "object",
+    "required": ["TUNNEL_TOKEN"],
+    "properties": {
+      "TUNNEL_TOKEN": { "type": "string", "title": "Cloudflare Tunnel Token", "format": "secret" }
+    }
+  }
+}

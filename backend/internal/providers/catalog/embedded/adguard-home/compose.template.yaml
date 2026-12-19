@@ -1,0 +1,11 @@
+services:
+  adguardhome:
+    image: adguard/adguardhome:v0.107.55
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+      - "5353:53/tcp"
+      - "5353:53/udp"
+    volumes:
+      - ${APP_DATA_DIR}/work:/opt/adguardhome/work
+      - ${APP_DATA_DIR}/conf:/opt/adguardhome/conf

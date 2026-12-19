@@ -1,0 +1,21 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "nextcloud",
+  "name": "Nextcloud",
+  "version": "30.0.4",
+  "tagline": "Private cloud drive, calendar, contacts, and document collaboration suite",
+  "category": "storage",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "defaultPort": 8088,
+  "defaultSubdomain": "cloud",
+  "supportsPathRouting": false,
+  "requirements": {
+    "minRamMb": 1024
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "HTTP Port", "default": 8088 }
+    }
+  }
+}

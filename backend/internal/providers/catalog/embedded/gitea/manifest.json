@@ -1,0 +1,21 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "gitea",
+  "name": "Gitea",
+  "version": "1.22.6",
+  "tagline": "Lightweight self-hosted Git service with pull requests, packages, and Actions",
+  "category": "development",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "defaultPort": 3000,
+  "defaultSubdomain": "git",
+  "supportsPathRouting": true,
+  "requirements": {
+    "minRamMb": 512
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "HTTP Port", "default": 3000 }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+version: 2
+
+project_name: homeops
+
+before:
+  hooks:
+    - go -C backend test ./...
+
+builds:
+  - id: homeopsd
+    dir: backend
+    main: ./cmd/homeopsd
+    binary: homeopsd
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+      - arm
+    goarm:
+      - "7"
+    ignore:
+      - goos: darwin
+        goarch: arm
+      - goos: windows
+        goarch: arm
+    ldflags:
+      - -s -w -X github.com/homeops-dev/homeops/internal/buildinfo.Version={{.Version}}
+
+  - id: homeops
+    dir: backend
+    main: ./cmd/homeops
+    binary: homeops
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+      - arm
+    goarm:
+      - "7"
+    ignore:
+      - goos: darwin
+        goarch: arm
+      - goos: windows
+        goarch: arm
+    ldflags:
+      - -s -w -X github.com/homeops-dev/homeops/internal/buildinfo.Version={{.Version}}
+
+archives:
+  - id: default
+    builds:
+      - homeopsd
+      - homeops
+    format: tar.gz
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        format: zip
+
+checksum:
+  name_template: "checksums.txt"
+
+release:
+  draft: false
+  prerelease: auto

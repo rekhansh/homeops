@@ -1,0 +1,19 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "uptime-kuma",
+  "name": "Uptime Kuma",
+  "version": "1.23.16",
+  "tagline": "Self-hosted monitoring tool with status pages and alerts",
+  "category": "monitoring",
+  "architectures": ["linux/amd64", "linux/arm64", "linux/armv7"],
+  "defaultPort": 3001,
+  "defaultSubdomain": "status",
+  "supportsPathRouting": false,
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "Host Port", "default": 3001 },
+      "TZ": { "type": "string", "title": "Timezone", "default": "UTC" }
+    }
+  }
+}

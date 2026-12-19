@@ -1,0 +1,23 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "home-assistant",
+  "name": "Home Assistant",
+  "version": "2024.12",
+  "tagline": "Open-source local home automation hub",
+  "category": "home_automation",
+  "architectures": ["linux/amd64", "linux/arm64", "linux/armv7"],
+  "defaultPort": 8123,
+  "defaultSubdomain": "home",
+  "supportsPathRouting": false,
+  "requirements": {
+    "minRamMb": 512,
+    "gpu": "none"
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "Host Port", "default": 8123 },
+      "TZ": { "type": "string", "title": "Timezone", "default": "UTC" }
+    }
+  }
+}

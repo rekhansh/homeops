@@ -1,0 +1,12 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.32.0
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8081}:8080"
+    environment:
+      - ROCKET_PORT=8080
+      - SIGNUPS_ALLOWED=${SIGNUPS_ALLOWED:-false}
+      - ADMIN_TOKEN=${ADMIN_TOKEN}
+    volumes:
+      - ${APP_DATA_DIR}:/data

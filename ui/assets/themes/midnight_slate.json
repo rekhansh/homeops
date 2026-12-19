@@ -1,0 +1,22 @@
+{
+  "id": "midnight-slate",
+  "name": "Midnight Slate",
+  "mode": "dark",
+  "tokens": {
+    "bgCanvas": "#0D0F13",
+    "bgSurface": "#15181F",
+    "bgElevated": "#1E222B",
+    "textPrimary": "#F1F5F9",
+    "textMuted": "#94A3B8",
+    "accentPrimary": "#38BDF8",
+    "statusHealthy": "#22C55E",
+    "statusWarning": "#F59E0B",
+    "statusError": "#EF4444",
+    "borderSubtle": "#262A35",
+    "radiusCard": 18,
+    "radiusControl": 12,
+    "density": "comfortable",
+    "uiFont": "Roboto",
+    "monoFont": "Roboto Mono"
+  }
+}

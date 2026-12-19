@@ -1,0 +1,15 @@
+services:
+  homeops:
+    image: ghcr.io/rekhansh/homeops:latest
+    container_name: homeops
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - HOMEOPS_IN_CONTAINER=true
+      - HOMEOPS_ADDR=0.0.0.0:8080
+      - HOMEOPS_DATA_DIR=/data
+      - HOMEOPS_HOST_DATA_DIR=/srv/homeops
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /srv/homeops:/data

@@ -1,0 +1,17 @@
+services:
+  caddy:
+    image: caddy:2.8.4-alpine
+    restart: unless-stopped
+    environment:
+      - CADDY_ADMIN=0.0.0.0:2019
+    command:
+      - sh
+      - -c
+      - "printf ':80 {\\n  respond \"Caddy ready\"\\n}\\n' > /etc/caddy/Caddyfile && caddy run --config /etc/caddy/Caddyfile"
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "127.0.0.1:${PORT:-2019}:2019"
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/config:/config

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeOps — Cross-Platform Self-Hosted Homelab Control Plane</title>
+  <meta name="description" content="Deploy Docker & Podman Compose apps locally, automate Tailscale & WireGuard private HTTPS, schedule Restic backups, and manage every node from Desktop, Mobile, Web, or CLI." />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0d1424;
+      --bg-card: rgba(17, 25, 44, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.5);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --accent-bg: rgba(56, 189, 248, 0.12);
+      --code-bg: #0b1120;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --border: rgba(15, 23, 42, 0.12);
+      --border-hover: rgba(2, 132, 199, 0.5);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #0891b2;
+      --accent-bg: rgba(2, 132, 199, 0.09);
+      --code-bg: #0f172a;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 0.65rem; }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 0.55rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101d;
+      font-weight: 700;
+    }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-ghost {
+      border-color: var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--border-hover); }
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 4.5rem 0 4rem;
+      background:
+        radial-gradient(ellipse 65% 50% at 15% 0%, rgba(56, 189, 248, 0.16), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 88% 12%, rgba(34, 211, 238, 0.12), transparent 60%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero { padding: 3rem 0; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 1.15rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.35rem);
+      font-weight: 850;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.1rem;
+    }
+    .grad-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 1.75rem;
+      max-width: 540px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.75rem; }
+
+    /* Quickstart Terminal */
+    .term {
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: #e2e8f0;
+      overflow: hidden;
+      max-width: 560px;
+    }
+    .term-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.75rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .tab-btns { display: flex; gap: 0.35rem; }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.4rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+    }
+    .copy-btn {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 0.35rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+    .term-body {
+      padding: 0.9rem 1.05rem;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Hero Window */
+    .window {
+      border-radius: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .window-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(148, 163, 184, 0.05);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+    .window-url {
+      margin-left: 0.5rem;
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-family: ui-monospace, monospace;
+    }
+    .window img { display: block; width: 100%; height: auto; }
+
+    /* OS Strip */
+    .os-strip {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding: 1rem 0;
+    }
+    .os-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 2rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .os-item { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .os-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    /* Sections */
+    .section { padding: 4.25rem 0; border-bottom: 1px solid var(--border); }
+    .sec-head { text-align: center; max-width: 650px; margin: 0 auto 2.5rem; }
+    .sec-head h2 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 0.5rem; }
+    .sec-head p { color: var(--muted); margin: 0; font-size: 0.96rem; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.15rem; }
+    @media (max-width: 1020px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr; } }
+
+    .card {
+      padding: 1.4rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .card-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--accent-bg);
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+    .card h3 { font-size: 1rem; font-weight: 700; margin: 0 0 0.45rem; }
+    .card p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+    /* Integrations Bento */
+    .bento-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem;
+      border-radius: 0.8rem;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .bento-card:hover {
+      border-color: var(--border-hover);
+      background: var(--accent-bg);
+    }
+    .bento-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .bento-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .bento-list { font-size: 0.8rem; color: var(--muted); }
+
+    /* Interactive Screenshot Viewer */
+    .shot-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .shot-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .shot-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--border-hover);
+    }
+    .shot-stage {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 2.5rem 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <img src="assets/images/logo.png" alt="HomeOps Logo" />
+        <span>HomeOps</span>
+      </a>
+      <nav class="nav-links">
+        <a href="docs/">Docs</a>
+        <a href="docs/integrations/">Integrations</a>
+        <a href="docs/compatibility/matrix/">Compatibility</a>
+        <a href="docs/releases/release-plan/">Releases</a>
+        <a href="docs/releases/known-bugs/">Known Bugs</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle dark/light mode">🌓</button>
+        <a class="btn btn-ghost" href="https://github.com/rekhansh/homeops" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary" href="docs/guides/installation-and-setup/">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Open Source • Go + Flutter • Zero Lock-In</div>
+          <h1>Your homelab, <span class="grad-text">under one control plane.</span></h1>
+          <p class="hero-sub">
+            Deploy Docker &amp; Podman Compose apps locally, automate Tailscale &amp; WireGuard private HTTPS,
+            schedule Restic backups, and manage every node from Desktop, Mobile, Web, or CLI.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="docs/">Read the Docs</a>
+            <a class="btn btn-ghost" href="docs/integrations/">22+ Integrations</a>
+            <a class="btn btn-ghost" href="docs/compatibility/matrix/">OS Matrix</a>
+          </div>
+          <div class="term">
+            <div class="term-tabs">
+              <div class="tab-btns">
+                <button class="tab-btn active" data-cmd="docker">Docker Compose</button>
+                <button class="tab-btn" data-cmd="source">From Source</button>
+                <button class="tab-btn" data-cmd="cli">Preflight CLI</button>
+              </div>
+              <button class="copy-btn" id="copyBtn">Copy</button>
+            </div>
+            <div class="term-body" id="termBody">docker compose -f deploy/docker/compose.yaml up -d
+# Open http://localhost:8080 in your browser</div>
+          </div>
+        </div>
+        <div class="window">
+          <div class="window-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="window-url">http://localhost:8080 — HomeOps</span>
+          </div>
+          <img src="assets/screenshots/dashboard.png" alt="HomeOps Dashboard" />
+        </div>
+      </div>
+    </section>
+
+    <!-- OS Strip -->
+    <div class="os-strip">
+      <div class="container os-list">
+        <span class="os-item"><span class="os-dot"></span>Linux (amd64 / arm64)</span>
+        <span class="os-item"><span class="os-dot"></span>Raspberry Pi (arm64 / armv7)</span>
+        <span class="os-item"><span class="os-dot"></span>macOS (Apple Silicon &amp; Intel)</span>
+        <span class="os-item"><span class="os-dot"></span>Windows 10 / 11</span>
+        <span class="os-item"><span class="os-dot"></span>NAS / Docker Compose</span>
+        <span class="os-item"><span class="os-dot"></span>iOS &amp; Android</span>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Engineered for reliability, not lock-in</h2>
+          <p>One static Go daemon and one Flutter client across desktop, mobile, and embedded web.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Runs Everywhere</h3>
+            <p>Static <code>CGO_ENABLED=0</code> binaries for Linux, RPi, macOS, Windows, plus multi-arch GHCR images.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3>Compose-First</h3>
+            <p>Standard <code>compose.yaml</code> + <code>.env</code> per app with live YAML editing, backups, and automatic rollback.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Private &amp; Public HTTPS</h3>
+            <p>Tailscale, WireGuard, Caddy, Traefik, Cloudflare Tunnel, Local CA, and ACME DNS-01.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </div>
+            <h3>Modular SPI Providers</h3>
+            <p>22+ built-in integrations with JSON-Schema auto-UI and AES-256-GCM secret storage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Integrations -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Every integration, documented</h2>
+          <p>Browse individual setup guides, OS test status, and planned providers in the docs.</p>
+        </div>
+        <div class="grid-4">
+          <a class="bento-card" href="docs/integrations/docker-compose/">
+            <div>
+              <div class="bento-cat">Runtime</div>
+              <div class="bento-title">Containers</div>
+            </div>
+            <div class="bento-list">Docker Compose • Podman Rootless</div>
+          </a>
+          <a class="bento-card" href="docs/integrations/tailscale/">
+            <div>
+              <div class="bento-cat">Remote Access</div>
+              <div class="bento-title">Mesh VPN</div>
+            </div>
+            <div class="bento-list">Tailscale • WireGuard / Headscale</div>
+          </a>
+          <a class="bento-card" href="docs/integrations/caddy/">
+            <div>
+              <div class="bento-cat">Ingress</div>
+              <div class="bento-title">Proxy &amp; Tunnels</div>
+            </div>
+            <div class="bento-list">Caddy • Traefik • Cloudflare Tunnel</div>
+          </a>
+          <a class="bento-card" href="docs/integrations/cloudflare-dns/">
+            <div>
+              <div class="bento-cat">DNS &amp; TLS</div>
+              <div class="bento-title">Domains &amp; Certs</div>
+            </div>
+            <div class="bento-list">Cloudflare • Route 53 • ACME • Local CA</div>
+          </a>
+          <a class="bento-card" href="docs/integrations/restic/">
+            <div>
+              <div class="bento-cat">Storage &amp; Alerts</div>
+              <div class="bento-title">Backups &amp; Notifiers</div>
+            </div>
+            <div class="bento-list">Restic (S3/B2/SFTP) • ntfy • Discord</div>
+          </a>
+          <a class="bento-card" href="docs/integrations/ai-ollama/">
+            <div>
+              <div class="bento-cat">AI Assistant</div>
+              <div class="bento-title">Log Diagnostics</div>
+            </div>
+            <div class="bento-list">Ollama • OpenAI • Gemini • Claude</div>
+          </a>
+          <a class="bento-card" href="docs/integrations/auth-oidc/">
+            <div>
+              <div class="bento-cat">Security</div>
+              <div class="bento-title">Auth &amp; Vault</div>
+            </div>
+            <div class="bento-list">Local JWT/QR • OIDC SSO • AES-256-GCM</div>
+          </a>
+          <a class="bento-card" href="docs/integrations/planned/">
+            <div>
+              <div class="bento-cat">Roadmap</div>
+              <div class="bento-title">Pending &amp; Planned</div>
+            </div>
+            <div class="bento-list">E2E queue &amp; upcoming providers</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Screenshots -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Explore the Interface</h2>
+          <p>Native Flutter Desktop &amp; Mobile clients plus an embedded Web UI on <code>:8080</code>.</p>
+        </div>
+        <div class="shot-tabs">
+          <button class="shot-btn active" data-shot="assets/screenshots/dashboard.png" data-url="http://localhost:8080/#/dashboard">Dashboard</button>
+          <button class="shot-btn" data-shot="assets/screenshots/catalog.png" data-url="http://localhost:8080/#/catalog">App Catalog</button>
+          <button class="shot-btn" data-shot="assets/screenshots/access-routing.png" data-url="http://localhost:8080/#/routing">Access &amp; Routing</button>
+          <button class="shot-btn" data-shot="assets/screenshots/integrations.png" data-url="http://localhost:8080/#/integrations">Integrations</button>
+        </div>
+        <div class="window shot-stage">
+          <div class="window-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="window-url" id="shotUrl">http://localhost:8080/#/dashboard</span>
+          </div>
+          <img id="shotImg" src="assets/screenshots/dashboard.png" alt="HomeOps UI Preview" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>HomeOps — Open-source homelab control plane (Apache-2.0)</div>
+      <div class="footer-links">
+        <a href="docs/">Docs</a>
+        <a href="docs/compatibility/matrix/">Compatibility Matrix</a>
+        <a href="docs/releases/release-plan/">Release Plan</a>
+        <a href="docs/releases/known-bugs/">Known Bugs</a>
+        <a href="https://github.com/rekhansh/homeops" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const cmds = {
+      docker: "docker compose -f deploy/docker/compose.yaml up -d\n# Open http://localhost:8080 in your browser",
+      source: "cd backend && go run ./cmd/homeopsd\n# In another terminal: cd ui && flutter run -d windows",
+      cli: "cd backend && go run ./cmd/homeops preflight\n# Checks OS, arch, Docker/Podman socket & ports"
+    };
+    const termBody = document.getElementById("termBody");
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        termBody.textContent = cmds[btn.dataset.cmd];
+      });
+    });
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(termBody.textContent);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy"), 1500);
+    });
+    document.querySelectorAll(".shot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".shot-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("shotImg").src = btn.dataset.shot;
+        document.getElementById("shotUrl").textContent = btn.dataset.url;
+      });
+    });
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    });
+  </script>
+</body>
+</html>

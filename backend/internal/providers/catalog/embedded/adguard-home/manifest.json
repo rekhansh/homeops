@@ -1,0 +1,22 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "adguard-home",
+  "name": "AdGuard Home",
+  "version": "0.107.55",
+  "tagline": "Network-wide DNS ad-blocking and privacy filter",
+  "category": "networking",
+  "architectures": ["linux/amd64", "linux/arm64", "linux/armv7"],
+  "defaultPort": 3000,
+  "defaultSubdomain": "dns",
+  "supportsPathRouting": false,
+  "requirements": {
+    "minRamMb": 128,
+    "gpu": "none"
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "Web Admin Port", "default": 3000 }
+    }
+  }
+}

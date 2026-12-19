@@ -1,0 +1,21 @@
+{
+  "apiVersion": "homeops/v1",
+  "id": "grafana",
+  "name": "Grafana",
+  "version": "11.4.0",
+  "tagline": "Observability dashboards, alerts, and metrics visualization for your homelab",
+  "category": "monitoring",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "defaultPort": 3002,
+  "defaultSubdomain": "grafana",
+  "supportsPathRouting": true,
+  "requirements": {
+    "minRamMb": 256
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "PORT": { "type": "integer", "title": "Web UI Port", "default": 3002 }
+    }
+  }
+}
