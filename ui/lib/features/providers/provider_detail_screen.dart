@@ -322,7 +322,9 @@ class _ProviderDetailScreenState extends State<ProviderDetailScreen> {
   Future<void> _save() async {
     final shouldValidate = _isSystemProvider || _enabled;
     if ((shouldValidate && !(_formKey.currentState?.validate() ?? true)) ||
-        _saving) return;
+        _saving) {
+      return;
+    }
     setState(() => _saving = true);
     try {
       final p = widget.provider;
@@ -880,7 +882,7 @@ class _ProviderDetailScreenState extends State<ProviderDetailScreen> {
                         .startIngressService(providerId: p.id);
                     await _testHealth();
                   } catch (e) {
-                    if (mounted) {
+                    if (context.mounted) {
                       showErrorSnackBar(
                           context, 'Could not start ${p.displayName}', e);
                     }
@@ -954,7 +956,7 @@ class _ProviderDetailScreenState extends State<ProviderDetailScreen> {
             try {
               final pem =
                   await widget.nodes.client.getTrustRootPEM(providerId: p.id);
-              if (mounted) {
+              if (context.mounted) {
                 copyToClipboard(
                   context,
                   pem,

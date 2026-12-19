@@ -208,7 +208,7 @@ class _AddBackupTargetScreenState extends State<AddBackupTargetScreen> {
                       ],
                       const SizedBox(height: 12),
                       DropdownButtonFormField<int>(
-                        value: _intervalHours,
+                        initialValue: _intervalHours,
                         decoration: const InputDecoration(
                           labelText: 'Automatic Schedule',
                           isDense: true,

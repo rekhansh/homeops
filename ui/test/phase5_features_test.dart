@@ -67,7 +67,7 @@ NodeManager _phase5NodeManager() {
     ),
   ];
   nm.backupTargets = [
-    BackupTarget(
+    const BackupTarget(
       id: 'nas-local',
       name: 'NAS Local',
       providerId: 'restic',

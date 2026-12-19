@@ -705,7 +705,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       children: [
                         if (enabledDns.isNotEmpty) ...[
                           DropdownButtonFormField<String>(
-                            value: dnsOverride,
+                            initialValue: dnsOverride,
                             decoration: const InputDecoration(labelText: 'DNS Provider', isDense: true),
                             items: [
                               const DropdownMenuItem(value: '', child: Text('Use Node Default')),
@@ -722,7 +722,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         ],
                         if (enabledCerts.isNotEmpty)
                           DropdownButtonFormField<String>(
-                            value: certOverride,
+                            initialValue: certOverride,
                             decoration: const InputDecoration(labelText: 'TLS Certificate Provider', isDense: true),
                             items: [
                               const DropdownMenuItem(value: '', child: Text('Auto (based on access mode)')),

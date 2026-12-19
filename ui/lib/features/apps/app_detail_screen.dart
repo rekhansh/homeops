@@ -1194,7 +1194,7 @@ class _AppDetailScreenState extends State<AppDetailScreen> {
                               ),
                               const SizedBox(height: 10),
                               DropdownButtonFormField<String>(
-                                value: (_dnsProviderId == '' ||
+                                initialValue: (_dnsProviderId == '' ||
                                         _dnsProviderId == 'none' ||
                                         widget.nodes.enabledProvidersIn('dns').any((p) => p.id == _dnsProviderId))
                                     ? _dnsProviderId
@@ -1213,7 +1213,7 @@ class _AppDetailScreenState extends State<AppDetailScreen> {
                               ),
                               const SizedBox(height: 10),
                               DropdownButtonFormField<String>(
-                                value: (_certProviderId == '' ||
+                                initialValue: (_certProviderId == '' ||
                                         _certProviderId == 'none' ||
                                         widget.nodes.enabledProvidersIn('cert').any((p) => p.id == _certProviderId))
                                     ? _certProviderId

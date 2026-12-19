@@ -258,7 +258,7 @@ class SettingsScreen extends StatelessWidget {
                 final uiDropdown = DropdownButtonFormField<String>(
                   key: ValueKey('ui-${tokens.uiFont}'),
                   isExpanded: true,
-                  value: ThemeEngine.availableUIFonts.contains(tokens.uiFont)
+                  initialValue: ThemeEngine.availableUIFonts.contains(tokens.uiFont)
                       ? tokens.uiFont
                       : ThemeEngine.availableUIFonts.first,
                   decoration: const InputDecoration(labelText: 'UI Font', isDense: true),
@@ -272,7 +272,7 @@ class SettingsScreen extends StatelessWidget {
                 final monoDropdown = DropdownButtonFormField<String>(
                   key: ValueKey('mono-${tokens.monoFont}'),
                   isExpanded: true,
-                  value: ThemeEngine.availableMonoFonts.contains(tokens.monoFont)
+                  initialValue: ThemeEngine.availableMonoFonts.contains(tokens.monoFont)
                       ? tokens.monoFont
                       : ThemeEngine.availableMonoFonts.first,
                   decoration: const InputDecoration(labelText: 'Monospace Font', isDense: true),

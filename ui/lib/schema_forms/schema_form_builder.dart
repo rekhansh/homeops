@@ -94,7 +94,7 @@ class _SchemaFormBuilderState extends State<SchemaFormBuilder> {
           return Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: DropdownButtonFormField<String>(
-              value: enumVals.contains(current) ? current : enumVals.first,
+              initialValue: enumVals.contains(current) ? current : enumVals.first,
               decoration: InputDecoration(labelText: isRequired ? '$title *' : title),
               items: enumVals
                   .map((v) => DropdownMenuItem(value: v, child: Text(v)))
