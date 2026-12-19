@@ -35,13 +35,10 @@ class _RemoteAccessScreenState extends State<RemoteAccessScreen> {
   String _selectedId = '';
   bool _busy = false;
   bool _startingService = false;
-  bool _loadingPeers = false;
   bool _wifiChecking = false;
   Map<String, dynamic>? _status;
   Map<String, dynamic>? _health;
   Map<String, dynamic>? _wifiStatus;
-  List<Map<String, dynamic>> _peers = const [];
-  String _peersError = '';
   String _authUrl = '';
   bool _hostsBusy = false;
   Map<String, dynamic>? _hostsStatus;
@@ -161,40 +158,23 @@ class _RemoteAccessScreenState extends State<RemoteAccessScreen> {
     if (provider == null || _busy) return;
     setState(() {
       _busy = true;
-      _loadingPeers = true;
     });
     try {
       final results = await Future.wait([
         widget.nodes.client.getRemoteAccessStatus(providerId: provider.id),
         widget.nodes.client.verifyProvider(provider.category, provider.id),
       ]);
-      Map<String, dynamic>? peersRes;
-      String peersErr = '';
-      try {
-        peersRes =
-            await widget.nodes.client.getNetworkPeers(providerId: provider.id);
-      } catch (e) {
-        peersErr = e.toString();
-      }
       if (!mounted) return;
-      final rawPeers = (peersRes?['peers'] as List<dynamic>? ?? const []);
       setState(() {
         _status = results[0];
         _health = results[1];
-        _peers = rawPeers
-            .whereType<Map>()
-            .map((e) => Map<String, dynamic>.from(e))
-            .toList();
-        _peersError = peersErr;
         _busy = false;
-        _loadingPeers = false;
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _status = {'providerId': provider.id, 'error': e.toString()};
         _busy = false;
-        _loadingPeers = false;
       });
     }
   }
@@ -469,8 +449,6 @@ class _RemoteAccessScreenState extends State<RemoteAccessScreen> {
                                         _selectedId = p.id;
                                         _status = null;
                                         _health = null;
-                                        _peers = const [];
-                                        _peersError = '';
                                         _authUrl = '';
                                         _syncSelectionAndForm();
                                       });
