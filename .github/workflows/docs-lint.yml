@@ -17,7 +17,7 @@ jobs:
   check-links:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Verify relative markdown links
         run: |
           python3 - <<'EOF'
