@@ -6,10 +6,7 @@ on:
     paths:
       - "ui/**"
       - ".github/workflows/ui-ci.yml"
-  pull_request:
-    paths:
-      - "ui/**"
-      - ".github/workflows/ui-ci.yml"
+  pull_request: {}
 
 jobs:
   analyze-and-test:

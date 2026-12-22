@@ -10,12 +10,16 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-38BDF8.svg?style=flat-square" alt="License: Apache 2.0" /></a>
+  <a href="https://github.com/rekhansh/homeops/actions/workflows/backend-ci.yml"><img src="https://github.com/rekhansh/homeops/actions/workflows/backend-ci.yml/badge.svg" alt="Backend CI" /></a>
+  <a href="https://github.com/rekhansh/homeops/actions/workflows/ui-ci.yml"><img src="https://github.com/rekhansh/homeops/actions/workflows/ui-ci.yml/badge.svg" alt="UI CI" /></a>
+  <a href="https://codecov.io/github/rekhansh/homeops"><img src="https://codecov.io/github/rekhansh/homeops/graph/badge.svg" alt="codecov" /></a>
   <a href="backend/go.mod"><img src="https://img.shields.io/badge/Go-1.23+-00ADD8.svg?style=flat-square&logo=go&logoColor=white" alt="Go 1.23+" /></a>
   <a href="ui/pubspec.yaml"><img src="https://img.shields.io/badge/Flutter-3.x-02569B.svg?style=flat-square&logo=flutter&logoColor=white" alt="Flutter" /></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-22C55E.svg?style=flat-square" alt="PRs Welcome" /></a>
 </p>
 
 <p align="center">
+  <a href="https://homeops.rekhansh.com">Website</a> •
   <a href="#30-second-quickstart">Quickstart</a> •
   <a href="#key-features">Features</a> •
   <a href="#documentation">Documentation</a> •
@@ -66,7 +70,7 @@ go run ./cmd/homeopsd
 
 # Terminal 2 — Launch Flutter Desktop UI (or use -d chrome)
 cd ui
-flutter create --platforms=windows .   # or linux / macos / web
+flutter create --platforms=windows .   # desktop only if absent; android/ios/web are included
 flutter pub get
 flutter run -d windows
 ```
@@ -122,7 +126,8 @@ Browse the full [HomeOps Docs Hub](docs/index.md) (built with [VitePress](docs/.
 | `catalog/` | Declarative 1-click app manifests and `compose.template.yaml` stacks |
 | `contracts/` | OpenAPI schema (`contracts/openapi.yaml`) |
 | `deploy/` | Docker Compose deployment files |
-| `docs/` | Architecture, user guides, specs, and MkDocs documentation |
+| `docs/` | Architecture, user guides, specs, and VitePress documentation |
+| `landing/` | Public marketing/landing page published with the docs site |
 
 ---
 

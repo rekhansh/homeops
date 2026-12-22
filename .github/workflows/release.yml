@@ -85,6 +85,8 @@ jobs:
           push-to-registry: true
 
   flutter_desktop:
+    needs: goreleaser
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -129,6 +131,7 @@ jobs:
           files: ${{ matrix.artifact }}
 
   flutter_android:
+    needs: goreleaser
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -158,6 +161,8 @@ jobs:
             homeops-ui-android.aab
 
   flutter_ios:
+    needs: goreleaser
+    timeout-minutes: 25
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
